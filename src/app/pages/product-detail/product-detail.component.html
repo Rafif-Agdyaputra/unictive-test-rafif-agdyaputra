@@ -1,0 +1,75 @@
+<div class="min-h-screen bg-[#f9f9f9] p-6">
+  @if (loading) {
+    <div class="text-center text-gray-500 py-10">Loading...</div>
+  } @else {
+    <div class="max-w-3xl mx-auto bg-white shadow-lg rounded-xl p-6">
+
+      <h1 class="text-2xl font-bold text-[#4680FF] mb-4">
+        {{ product.title }}
+      </h1>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+        <img
+          [src]="product.thumbnail"
+          class="w-full h-60 object-cover rounded-lg shadow"
+        />
+
+        <div class="grid grid-cols-2 gap-2">
+          @for (img of product.images; track $index) {
+            <img
+              [src]="img"
+              class="w-full h-28 object-cover rounded shadow"
+            />
+          }
+        </div>
+      </div>
+
+      <div class="text-xl font-bold text-[#4680FF] mb-2">
+        ${{ product.price }}
+      </div>
+
+      <p class="text-gray-700 mb-4">
+        {{ product.description }}
+      </p>
+
+      <div class="grid grid-cols-2 gap-4 text-sm text-gray-700 mb-6">
+        <div>
+          <strong>Category:</strong> {{ product.category }}
+        </div>
+        <div>
+          <strong>Brand:</strong> {{ product.brand }}
+        </div>
+        <div>
+          <strong>Stock:</strong> {{ product.stock }}
+        </div>
+        <div>
+          <strong>Rating:</strong> {{ product.rating }}
+        </div>
+      </div>
+
+      <h2 class="text-lg font-semibold text-[#4680FF] mb-3">Reviews</h2>
+
+      <div class="space-y-3">
+        @for (r of product.reviews; track $index) {
+          <div class="border p-3 rounded-lg">
+            <div class="flex justify-between">
+              <strong>{{ r.reviewerName }}</strong>
+            </div>
+            <p class="text-gray-600 text-sm mt-1">
+              {{ r.comment }}
+            </p>
+          </div>
+        }
+      </div>
+
+      <div class="mt-6">
+        <button
+          [routerLink]="['/home']"
+          class="px-4 py-2 bg-[#4680FF] text-white rounded-lg shadow hover:opacity-90">
+          Back to Home
+        </button>
+      </div>
+
+    </div>
+  }
+</div>
